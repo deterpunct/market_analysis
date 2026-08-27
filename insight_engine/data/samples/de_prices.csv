@@ -1,0 +1,4 @@
+market,category,asin,product_name,current_price,avg_price_30d,bsr,currency
+DE,laptop,B0LAPTOP03,NotePro 15 DE,849.99,869.99,1680,EUR
+DE,tablet,B0TABLET03,TabMax 11 DE,319.99,329.99,4020,EUR
+DE,phone,B0PHONE03,Nova X5 DE,479.99,489.99,1120,EUR

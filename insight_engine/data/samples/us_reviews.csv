@@ -1,0 +1,9 @@
+market,category,asin,rating,title,body,date
+US,laptop,B0LAPTOP01,3,Good performance but hot,The laptop is fast but gets very hot during gaming and battery drains quickly.,2026-07-12
+US,laptop,B0LAPTOP01,2,Screen flicker issue,After two weeks the screen started flickering and customer support was slow.,2026-07-20
+US,laptop,B0LAPTOP02,4,Solid ultrabook,Lightweight and good keyboard, but ports are limited.,2026-06-30
+US,tablet,B0TABLET01,3,Battery could be better,Display is nice but battery only lasts half a day with video.,2026-07-05
+US,tablet,B0TABLET02,2,Slow after update,Laggy performance after the latest OS update.,2026-07-18
+US,phone,B0PHONE01,2,Heating and crash,Phone heats up while gaming and crashed twice this week.,2026-07-10
+US,phone,B0PHONE01,3,Average camera,Camera is average and low-light photos are noisy.,2026-07-22
+US,phone,B0PHONE02,4,Great value,Good value for money but charging speed is slow.,2026-06-28

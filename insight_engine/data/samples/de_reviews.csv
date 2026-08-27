@@ -1,0 +1,5 @@
+market,category,asin,rating,title,body,date
+DE,laptop,B0LAPTOP03,3,Heizt sich auf,Das Notebook wird beim Arbeiten warm und der Lüfter ist laut.,2026-07-11
+DE,laptop,B0LAPTOP03,2,Akku schwach,Akku hält nur kurz und das Display flackert manchmal.,2026-07-19
+DE,tablet,B0TABLET03,3,OK for price,Tablet ist okay, aber Akku und Ladezeit enttäuschen.,2026-07-08
+DE,phone,B0PHONE03,2,Langsam und heiß,Das Handy wird heiß und reagiert langsam bei mehreren Apps.,2026-07-15

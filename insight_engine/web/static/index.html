@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insight Engine · 跨境市场洞察</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    button {
+      margin-top: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .scores { display: flex; gap: 12px; flex-wrap: wrap; }
+    .score {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-width: 120px;
+    }
+    .hidden { display: none; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Insight Engine</h1>
+    <p class="sub">输入研究专题，自动完成 Agent1 规划 → Agent2 调研 → Agent3 综合 · <a href="https://github.com/deterpunct/market_analysis" target="_blank" rel="noopener">查看代码</a></p>
+
+    <div class="card">
+      <label for="topic">研究专题</label>
+      <textarea id="topic" placeholder="例如：笔记本电脑品类应该优先进入 Amazon US 还是 DE？"></textarea>
+
+      <label for="category" style="margin-top:12px;">品类</label>
+      <select id="category">
+        <option value="laptop">电脑 / 笔记本 (laptop)</option>
+        <option value="tablet">平板 (tablet)</option>
+        <option value="phone">手机 (phone)</option>
+      </select>
+
+      <button id="runBtn">开始分析</button>
+    </div>
+
+    <div id="error" class="card error hidden"></div>
+
+    <div id="result" class="hidden">
+      <div class="card">
+        <h3>结论</h3>
+        <p id="conclusion"></p>
+        <div class="scores" id="scores"></div>
+      </div>
+      <div class="card">
+        <h3>子问题回答</h3>
+        <div id="subAnswers"></div>
+      </div>
+      <div class="card">
+        <h3>Playbook</h3>
+        <pre id="playbook"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const runBtn = document.getElementById("runBtn");
+    const errorBox = document.getElementById("error");
+    const resultBox = document.getElementById("result");
+
+    runBtn.addEventListener("click", async () => {
+      const topic = document.getElementById("topic").value.trim();
+      const category = document.getElementById("category").value;
+      if (!topic) return;
+
+      runBtn.disabled = true;
+      errorBox.classList.add("hidden");
+      resultBox.classList.add("hidden");
+
+      try {
+        const resp = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic, category }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "分析失败");
+
+        document.getElementById("conclusion").textContent = data.conclusion;
+        const scoresEl = document.getElementById("scores");
+        scoresEl.innerHTML = "";
+        data.fusion_scores.forEach((s) => {
+          const div = document.createElement("div");
+          div.className = "score";
+          div.innerHTML = `<strong>${s.market}</strong><br/>总分 ${s.total}<br/>趋势 ${s.trend} / 竞争 ${s.competition}`;
+          scoresEl.appendChild(div);
+        });
+
+        const subEl = document.getElementById("subAnswers");
+        subEl.innerHTML = "";
+        data.sub_answers.forEach((item) => {
+          const block = document.createElement("div");
+          block.style.marginBottom = "12px";
+          block.innerHTML = `<strong>${item.question}</strong><p>${item.answer}</p>`;
+          subEl.appendChild(block);
+        });
+
+        document.getElementById("playbook").textContent = data.playbook_markdown;
+        resultBox.classList.remove("hidden");
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove("hidden");
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

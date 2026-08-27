@@ -1,0 +1,7 @@
+market,category,asin,product_name,current_price,avg_price_30d,bsr,currency
+US,laptop,B0LAPTOP01,SwiftBook Pro 15,899.99,929.99,1240,USD
+US,laptop,B0LAPTOP02,AirLite 14,749.99,769.99,2100,USD
+US,tablet,B0TABLET01,TabMax 11,329.99,339.99,3560,USD
+US,tablet,B0TABLET02,PadGo 10,249.99,259.99,4100,USD
+US,phone,B0PHONE01,Nova X5,499.99,519.99,890,USD
+US,phone,B0PHONE02,LitePhone S,299.99,309.99,1560,USD

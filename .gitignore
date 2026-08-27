@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project
+insight_engine/reports/
+insight_engine/.env
+tmp/
+
+# Reference project (local only, do not push)
+reference/
+
+# Large / generated
+*.log
